@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ВЕКТОР — Единое окно поддержки участников СВО (Пермский край)</title>
+  <style>
+    :root {
+      --navy: #102B5C;
+      --navy-dark: #0A1D40;
+      --orange: #F58220;
+      --orange-hover: #DC7114;
+      --red: #E52432;
+      --bg: #F4F6FA;
+      --card: #FFFFFF;
+      --text: #161E2E;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --blue-soft: #EEF3FA;
+      --green-soft: #ECFDF5;
+      --green-border: #6EE7B7;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input { font-family: inherit; }
+    a { color: var(--navy); }
+    .hidden { display: none !important; }
+
+    /* Header */
+    .site-header {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-bottom: 4px solid var(--orange);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 6px rgba(10, 29, 64, 0.16);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    @media (min-width: 720px) {
+      .header-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand-logo { width: 42px; height: 42px; flex-shrink: 0; }
+    .brand-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .brand-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      color: #FFFFFF;
+    }
+    .brand-pill {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.15);
+      color: #FDE68A;
+      white-space: nowrap;
+    }
+    .brand-sub {
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: #CBD5E1;
+      line-height: 1.35;
+    }
+
+    /* Nav tabs */
+    .nav-tabs {
+      display: inline-flex;
+      background: var(--navy-dark);
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+      align-self: flex-start;
+      flex-shrink: 0;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+    @media (min-width: 720px) { .nav-tabs { align-self: auto; } }
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: #E2E8F0;
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+    .tab-btn.active,
+    .tab-btn.active:hover {
+      background: #FFFFFF !important;
+      color: var(--navy) !important;
+      box-shadow: 0 1px 3px rgba(16, 43, 92, 0.18);
+    }
+
+    /* Main container */
+    .main-wrap {
+      flex: 1;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 16px 88px;
+    }
+    @media (min-width: 720px) { .main-wrap { padding-bottom: 36px; } }
+    .section-stack { display: flex; flex-direction: column; gap: 18px; }
+
+    /* Cards & Strips */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 1px 2px rgba(16, 43, 92, 0.04);
+    }
+    .strip {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
+    }
+    @media (min-width: 820px) {
+      .strip {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+    .acronym-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .acronym-row b { color: var(--red); }
+    .hotlines-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      color: #475569;
+    }
+    .hotlines-row a {
+      font-weight: 800;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    /* Router 2-column grid */
+    .router-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (min-width: 960px) {
+      .router-grid { grid-template-columns: 5fr 7fr; }
+    }
+    .col-stack { display: flex; flex-direction: column; gap: 14px; }
+
+    .label-xs {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+    .divider-top {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #F1F5F9;
+    }
+
+    /* Buttons: Role, Geo, Filter */
+    .role-list { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .geo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .role-btn, .geo-btn, .actor-pill {
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: #334155;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .geo-btn { text-align: center; font-size: 13px; padding: 9px 10px; }
+    .actor-pill { font-size: 12px; padding: 7px 12px; white-space: nowrap; }
+    @media (hover: hover) {
+      .role-btn:not(.active):hover,
+      .geo-btn:not(.active):hover,
+      .actor-pill:not(.active):hover { background: #F8FAFC; }
+    }
+    .role-btn.active,
+    .role-btn.active:hover,
+    .geo-btn.active,
+    .geo-btn.active:hover,
+    .actor-pill.active,
+    .actor-pill.active:hover {
+      background: var(--navy) !important;
+      color: #FFFFFF !important;
+      border-color: var(--navy) !important;
+    }
+
+    /* Topics Grid */
+    .topics-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .link-btn {
+      border: 0;
+      background: transparent;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 4px;
+      white-space: nowrap;
+    }
+    .link-btn:hover { text-decoration: underline; }
+    .link-btn-danger { color: var(--muted); text-decoration: underline; }
+    .link-btn-danger:hover { color: var(--red); }
+
+    .topics-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 520px) {
+      .topics-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .topic-card {
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .topic-card.selected,
+    .topic-card.selected:hover {
+      border-color: var(--navy) !important;
+      background: var(--blue-soft) !important;
+      box-shadow: 0 0 0 1px var(--navy);
+    }
+    .topic-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .topic-title { font-size: 13px; font-weight: 800; color: var(--navy); }
+    .topic-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+      background: #F1F5F9;
+      color: #94A3B8;
+    }
+    .topic-card.selected .topic-check { background: var(--navy); color: #FFFFFF; }
+    .topic-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+    /* Decongestion Box */
+    .navy-box {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .navy-box-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #FCD34D;
+      margin-bottom: 6px;
+    }
+    .navy-box p { margin: 0; font-size: 13px; color: #F1F5F9; line-height: 1.5; }
+
+    /* Route Panel */
+    .route-head {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .route-head-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .route-title { margin: 0; font-size: 17px; font-weight: 800; color: var(--navy); }
+    .route-sub { margin: 3px 0 0; font-size: 12px; color: var(--muted); }
+    .progress-wrap { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .progress-badge {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: var(--navy);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .actions-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-primary {
+      border: 0;
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      background: var(--orange);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: var(--orange-hover); }
+    .btn-navy {
+      border: 0;
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+    .btn-navy:hover { background: var(--navy-dark); }
+    .btn-outline {
+      border: 1px solid #CBD5E1;
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      background: #FFFFFF;
+      color: #334155;
+    }
+    .btn-outline:hover { background: #F8FAFC; }
+
+    /* Step Cards */
+    .steps-list { display: flex; flex-direction: column; gap: 12px; }
+    .step-card {
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+    }
+    .step-card.done {
+      border-color: var(--green-border);
+      background: var(--green-soft);
+    }
+    .step-row { display: flex; align-items: flex-start; gap: 10px; }
+    .step-cb { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--navy); cursor: pointer; flex-shrink: 0; }
+    .step-body { min-width: 0; flex: 1; }
+    .step-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 5px; }
+    .step-num { font-size: 12px; font-weight: 800; color: var(--orange); white-space: nowrap; }
+    .actor-badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; }
+    .badge-gov { background: #DBEAFE; color: var(--navy); }
+    .badge-fund { background: #FEF3C7; color: #92400E; }
+    .badge-assoc { background: #FEE2E2; color: #991B1B; }
+    .step-org { margin: 0; font-size: 14px; font-weight: 800; color: var(--navy); }
+    .step-card.done .step-org { text-decoration: line-through; opacity: 0.7; }
+    .step-action { margin: 5px 0 0; font-size: 13px; color: #334155; }
+    .step-note {
+      margin: 8px 0 0;
+      font-size: 12px;
+      color: var(--navy);
+      background: #EFF6FF;
+      border-left: 3px solid var(--navy);
+      padding: 6px 10px;
+      border-radius: 0 6px 6px 0;
+    }
+    .step-docs {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #F1F5F9;
+      font-size: 11px;
+      color: #475569;
+    }
+    .step-contacts {
+      margin-top: 9px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 12px;
+      color: #475569;
+    }
+    .step-contacts a.tel-link { font-weight: 800; color: var(--navy); white-space: nowrap; }
+    .step-contacts a.ext-link { font-weight: 700; color: var(--orange); text-decoration: none; white-space: nowrap; }
+    .step-contacts a.ext-link:hover { text-decoration: underline; }
+    .empty-box {
+      padding: 24px;
+      text-align: center;
+      border: 1px dashed #CBD5E1;
+      border-radius: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Directory */
+    .dir-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    @media (min-width: 820px) {
+      .dir-controls {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+    .search-input {
+      width: 100%;
+      flex: 1;
+      padding: 9px 14px;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .search-input:focus { outline: 2px solid var(--navy); border-color: var(--navy); }
+    .dir-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+    .dir-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 720px) { .dir-grid { grid-template-columns: 1fr 1fr; } }
+    .dir-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .dir-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .dir-foot {
+      padding-top: 10px;
+      border-top: 1px solid #F1F5F9;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .copy-mini {
+      border: 0;
+      background: #F1F5F9;
+      color: #334155;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .copy-mini:hover { background: #E2E8F0; }
+
+    /* Analytics */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 900px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+    .kpi-val { font-size: 26px; font-weight: 800; color: var(--navy); line-height: 1.1; }
+    .kpi-title { font-size: 12px; font-weight: 800; color: var(--text); margin-top: 6px; }
+    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 960px) { .analytics-grid { grid-template-columns: 7fr 5fr; } }
+
+    /* Native Zero-CDN Bar Chart */
+    .bar-chart { display: flex; flex-direction: column; gap: 14px; margin: 16px 0; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; color: var(--navy); margin-bottom: 5px; }
+    .bar-track { width: 100%; height: 24px; background: #F1F5F9; border-radius: 8px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 8px; transition: width 0.35s ease; }
+    .chart-meta {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #F1F5F9;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 12px;
+      color: #475569;
+    }
+
+    /* Triangulation */
+    .tri-list { display: flex; flex-direction: column; gap: 8px; }
+    .tri-card {
+      width: 100%;
+      text-align: left;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      cursor: pointer;
+    }
+    .tri-card.active {
+      border-color: var(--orange) !important;
+      box-shadow: 0 0 0 2px rgba(245, 130, 32, 0.25);
+    }
+    .tri-title { font-size: 13px; font-weight: 800; color: var(--navy); }
+    .tri-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .tri-detail {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--bg);
+      border-left: 4px solid var(--navy);
+      font-size: 12px;
+      color: #334155;
+      line-height: 1.5;
+    }
+    .sources-bar { font-size: 11px; color: var(--muted); line-height: 1.6; }
+    .sources-bar a { color: var(--navy); font-weight: 600; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 60;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(10, 29, 64, 0.25);
+    }
+
+    /* A4 Print */
+    @media print {
+      body { background: #FFFFFF !important; font-size: 11pt !important; }
+      .site-header nav, .no-print, .toast, #view-directory, #view-analytics { display: none !important; }
+      .site-header { position: static !important; background: #FFFFFF !important; color: var(--navy) !important; border-bottom: 2px solid var(--navy) !important; box-shadow: none !important; }
+      .brand-title, .brand-sub, .brand-pill { color: var(--navy) !important; background: transparent !important; }
+      #view-router { display: block !important; }
+      .router-grid { display: block !important; }
+      #route-panel { border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+      .step-card { break-inside: avoid; margin-bottom: 10px !important; }
+      a { text-decoration: none !important; color: var(--navy) !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-row">
+        <svg class="brand-logo" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="12" fill="#0A1D40"/>
+          <polygon points="10,12 23,12 34,52 26,52" fill="#F58220"/>
+          <polygon points="16,12 20,12 30,52 26,52" fill="#171717"/>
+          <polygon points="54,12 41,12 30,52 38,52" fill="#FFFFFF"/>
+          <polygon points="48,26 38,26 30,52 38,52" fill="#1D4ED8"/>
+          <polygon points="43,38 35,38 30,52 38,52" fill="#E52432"/>
+          <circle cx="32" cy="52" r="2.5" fill="#F58220"/>
+        </svg>
+        <div style="min-width:0;">
+          <div class="brand-title-row">
+            <h1 class="brand-title">ВЕКТОР · Единое окно</h1>
+            <span class="brand-pill">Пермский край</span>
+          </div>
+          <p class="brand-sub">Координация: Правительство края · Фонд «Защитники Отечества» · Ассоциация СВО</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Разделы прототипа">
+        <button id="tab-router" type="button" class="tab-btn active">Маршрутизатор</button>
+        <button id="tab-directory" type="button" class="tab-btn">Справочник</button>
+        <button id="tab-analytics" type="button" class="tab-btn">Для совещания</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+
+    <!-- VIEW 1: ROUTER -->
+    <section id="view-router" class="section-stack">
+      <div class="card strip">
+        <div class="acronym-row">
+          <span><b>В</b>озвращение</span>
+          <span><b>Е</b>динство</span>
+          <span><b>К</b>омпетенции</span>
+          <span><b>Т</b>раектория</span>
+          <span><b>О</b>тветственность</span>
+          <span><b>Р</b>азвитие</span>
+        </div>
+        <div class="hotlines-row">
+          <span>Единая линия СВО: <a href="tel:117">117 (доб. 1)</a></span>
+          <span>Выплаты края: <a href="tel:+79526647522">+7 (952) 664-75-22</a></span>
+        </div>
+      </div>
+
+      <div class="router-grid">
+        <!-- Left Column -->
+        <div class="col-stack no-print">
+          <div class="card">
+            <div class="label-xs">Шаг 1. Кто обращается?</div>
+            <div id="role-group" class="role-list">
+              <button type="button" data-role="veteran" class="role-btn active">Ветеран / участник СВО</button>
+              <button type="button" data-role="family" class="role-btn">Член семьи / супруга</button>
+              <button type="button" data-role="active" class="role-btn">Действующий военнослужащий</button>
+            </div>
+
+            <div class="divider-top">
+              <div class="label-xs">Территория обращения</div>
+              <div id="geo-group" class="geo-grid">
+                <button type="button" data-geo="perm" class="geo-btn active">г. Пермь</button>
+                <button type="button" data-geo="region" class="geo-btn">Округа края (42)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="topics-header">
+              <div class="label-xs" style="margin:0;">Шаг 2. Выберите запросы</div>
+              <button id="btn-reset-topics" type="button" class="link-btn">Снять темы</button>
+            </div>
+            <div id="topics-grid" class="topics-grid"></div>
+          </div>
+
+          <div class="navy-box">
+            <div class="navy-box-label">Эффект «мягкой силы» для края</div>
+            <p id="decongestion-text"></p>
+          </div>
+        </div>
+
+        <!-- Right Column -->
+        <div id="route-panel" class="card">
+          <div class="route-head">
+            <div class="route-head-top">
+              <div style="min-width:0;">
+                <h2 class="route-title">Персональный маршрут помощи</h2>
+                <p id="route-summary" class="route-sub"></p>
+              </div>
+              <div class="progress-wrap no-print">
+                <span id="progress-badge" class="progress-badge">0 из 0</span>
+                <button id="btn-reset-done" type="button" class="link-btn link-btn-danger hidden">Сбросить отметки</button>
+              </div>
+            </div>
+
+            <div class="actions-row no-print">
+              <button id="btn-copy-route" type="button" class="btn-primary">Скопировать маршрут</button>
+              <button id="btn-tg-route" type="button" class="btn-navy">Поделиться в Telegram</button>
+              <button id="btn-print-route" type="button" class="btn-outline">Распечатать памятку (А4)</button>
+            </div>
+          </div>
+
+          <div id="route-steps-container" class="steps-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: DIRECTORY -->
+    <section id="view-directory" class="section-stack hidden">
+      <div class="card dir-controls">
+        <input id="dir-search" type="search" class="search-input" placeholder="Поиск по ведомству, мере, улице или телефону...">
+        <div id="dir-filters" class="dir-filters">
+          <button type="button" data-actor="all" class="actor-pill active">Все</button>
+          <button type="button" data-actor="gov" class="actor-pill">Правительство края</button>
+          <button type="button" data-actor="fund" class="actor-pill">Фонд «Защитники Отечества»</button>
+          <button type="button" data-actor="assoc" class="actor-pill">Ассоциация СВО</button>
+        </div>
+      </div>
+      <div id="dir-grid" class="dir-grid"></div>
+    </section>
+
+    <!-- VIEW 3: ANALYTICS -->
+    <section id="view-analytics" class="section-stack hidden">
+      <div class="kpi-grid">
+        <div class="card">
+          <div class="kpi-val">73 меры</div>
+          <div class="kpi-title">Доступно в МФЦ Прикамья</div>
+          <div class="kpi-sub">53 оформляются по одному заявлению</div>
+        </div>
+        <div class="card">
+          <div class="kpi-val">4 500+</div>
+          <div class="kpi-title">Обращений в МФЦ (2026 г.)</div>
+          <div class="kpi-sub">Участники СВО и члены их семей</div>
+        </div>
+        <div class="card">
+          <div class="kpi-val">87%</div>
+          <div class="kpi-title">Трудоустройство через фонд</div>
+          <div class="kpi-sub">144 соцконтракта, 14 экскурсий</div>
+        </div>
+        <div class="card">
+          <div class="kpi-val">42 округа</div>
+          <div class="kpi-title">Земельная льгота в крае</div>
+          <div class="kpi-sub">Введена по инициативе губернатора (дек. 2026)</div>
+        </div>
+      </div>
+
+      <div class="analytics-grid">
+        <div class="card">
+          <h2 class="route-title" style="font-size:15px;">Индексация региональной выплаты при рождении ребёнка (₽)</h2>
+          <p class="route-sub">Единовременная выплата супруге участника СВО в Пермском крае (2024–2026)</p>
+
+          <div class="bar-chart">
+            <div>
+              <div class="bar-head"><span>2024 год</span><span>127 994 ₽</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:86%; background:#64748B;"></div></div>
+            </div>
+            <div>
+              <div class="bar-head"><span>2025 год (+9,5%)</span><span>140 154 ₽</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:94%; background:#102B5C;"></div></div>
+            </div>
+            <div>
+              <div class="bar-head"><span>2026 год (+5,8% к 2025)</span><span>148 283 ₽</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:100%; background:#F58220;"></div></div>
+            </div>
+          </div>
+
+          <div class="chart-meta">
+            <span><strong>«Za наших»:</strong> 1% до 5 млн ₽</span>
+            <span><strong>Догазификация:</strong> до 100 000 ₽</span>
+            <span><strong>«Агромотиватор»:</strong> до 7 млн ₽</span>
+            <span><strong>«Герои Прикамья»:</strong> 132 заявки</span>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <h2 class="route-title" style="font-size:15px;">Триангуляция «мягкой силы»</h2>
+            <p class="route-sub" style="margin-bottom:12px;">Нажмите на участника, чтобы увидеть его роль без дублирования полномочий</p>
+            <div id="tri-buttons" class="tri-list">
+              <button type="button" data-tri="gov" class="tri-card active">
+                <div class="tri-title">1. Правительство Пермского края</div>
+                <div class="tri-sub">Минтрудсоцразвития, МФЦ (73 меры), 8 центров «Помощь здесь»</div>
+              </button>
+              <button type="button" data-tri="fund" class="tri-card">
+                <div class="tri-title">2. Фонд «Защитники Отечества»</div>
+                <div class="tri-sub">Пермский филиал (ул. Окулова, 75, к. 1), соцкоординаторы, 117</div>
+              </button>
+              <button type="button" data-tri="assoc" class="tri-card">
+                <div class="tri-title">3. Ассоциация ветеранов СВО</div>
+                <div class="tri-sub">Пермское отделение, Дом офицеров, 4 800+ чел. в ПФО</div>
+              </button>
+            </div>
+          </div>
+          <div id="tri-detail" class="tri-detail"></div>
+        </div>
+      </div>
+
+      <div class="card sources-bar">
+        <strong>Источники данных (проверено на декабрь 2026 г.):</strong>
+        <a href="https://mfc.permkrai.ru/" target="_blank" rel="noopener">mfc.permkrai.ru</a> ·
+        <a href="https://permkrai.ru/news/bolee-4-5-tysyach-uchastnikov-svo-oformili-mery-podderzhki-v-mfts-permskogo-kraya/" target="_blank" rel="noopener">permkrai.ru</a> ·
+        <a href="https://aleksandrovsk-permkrai.gosuslugi.ru/dlya-zhiteley/novosti-i-reportazhi/novosti_888.html" target="_blank" rel="noopener">gosuslugi.ru (Фонд)</a> ·
+        <a href="https://minsoc.permkrai.ru/o-vedomstve/rukovodstvo" target="_blank" rel="noopener">minsoc.permkrai.ru</a> ·
+        <a href="https://pravovsem59.ru/uchastnikam-svo.php" target="_blank" rel="noopener">pravovsem59.ru</a> ·
+        <a href="https://cznperm.ru/applicant/search/svo" target="_blank" rel="noopener">cznperm.ru</a> ·
+        <a href="https://mfk59.ru/services/mikrozayem-za-nashikh/" target="_blank" rel="noopener">mfk59.ru</a> ·
+        <a href="https://pkgvv-perm.ru/" target="_blank" rel="noopener">pkgvv-perm.ru</a> ·
+        <a href="https://www.ranepa.ru/news/geroi-prikamya-novaya-kadrovaya-programma-dlya-upravlentsev/" target="_blank" rel="noopener">ranepa.ru</a>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatTelHref(phone) {
+      const base = String(phone).replace(/\([^)]*доб[^)]*\)/gi, '').split(',')[0].trim();
+      const cleaned = base.replace(/[^\d+]/g, '');
+      return cleaned || '117';
+    }
+
+    const TOPICS = [
+      { id: 'benefits', title: 'Выплаты и льготы', sub: '73 меры МФЦ, 148 283 ₽, земля', directRelief: true },
+      { id: 'medical', title: 'Медицина и реабилитация', sub: 'Госпиталь ветеранов, фонд', directRelief: false },
+      { id: 'jobs', title: 'Работа и переобучение', sub: 'ЦЗН, «Герои Прикамья», 87%', directRelief: true },
+      { id: 'business', title: 'Своё дело и гранты', sub: '«Za наших» 1%, соцконтракт', directRelief: true },
+      { id: 'legal', title: 'Юридическая помощь', sub: 'Госюрбюро, Закон № 111-ПК', directRelief: true },
+      { id: 'community', title: 'Сообщество и семья', sub: 'Ассоциация СВО, «Помощь здесь»', directRelief: true }
+    ];
+
+    const ACTOR_BADGES = {
+      gov: { label: 'Правительство края', cls: 'badge-gov' },
+      fund: { label: 'Фонд «Защитники Отечества»', cls: 'badge-fund' },
+      assoc: { label: 'Ассоциация СВО', cls: 'badge-assoc' }
+    };
+
+    const ROUTE_LIBRARY = {
+      benefits: [
+        {
+          id: 'step-mfc',
+          priority: 1,
+          roles: ['veteran', 'family', 'active'],
+          actor: 'gov',
+          org: 'МФЦ Пермского края («Мои Документы»)',
+          action: 'Подайте одно комплексное заявление (по ст. 15.1 ФЗ № 210-ФЗ) сразу на пакет до 53 из 73 мер поддержки, включая земельную льготу (действует во всех 42 округах края).',
+          roleNotes: {
+            veteran: 'Доступно оформление региональных и муниципальных льгот единым пакетом без хождения по разным ведомствам.',
+            family: 'Для супруги и семьи участника СВО: единовременная выплата при рождении ребёнка — 148 283 ₽ (2026 г.), матпомощь на детей — 15 000 ₽, субсидия на догазификацию — до 100 000 ₽.',
+            active: 'Часть заявлений можно подать дистанционно через Госуслуги или по доверенности через супругу/родственников в любом МФЦ края.'
+          },
+          docs: ['Паспорт РФ', 'СНИЛС', 'Справка об участии в СВО (или удостоверение ВБД)', 'Реквизиты счёта (карта «Мир»)', 'Для семьи: свидетельство о браке / рождении детей'],
+          address: 'Любой офис «Мои Документы» в г. Перми',
+          regionAddress: 'Ближайший филиал или ТОСП МФЦ в вашем муниципальном округе (42 округа края)',
+          phone: '8 (800) 234-32-75',
+          hours: 'По графику офисов МФЦ · линия СВО: 117 (доб. 1)',
+          url: 'https://mfc.permkrai.ru/'
+        },
+        {
+          id: 'step-minsoc',
+          priority: 2,
+          roles: ['veteran', 'family', 'active'],
+          actor: 'gov',
+          org: 'Минтрудсоцразвития Пермского края (линия по выплатам)',
+          action: 'Уточните статус региональных социальных выплат, начислений и доплат без личного визита в министерство.',
+          roleNotes: {
+            veteran: 'Прямая сверка статуса региональных выплат по телефону.',
+            family: 'Консультация по всем краевым выплатам семьям и детям участников СВО.',
+            active: 'Можно проверить начисление краевых выплат дистанционно или через уполномоченного члена семьи.'
+          },
+          docs: ['Паспортные данные заявителя', 'СНИЛС и дата подачи заявления на выплату'],
+          address: 'г. Пермь, ул. Ленина, 51',
+          regionAddress: 'Дистанционная линия по всему краю + территориальное управление Минсоцразвития вашего округа',
+          phone: '+7 (952) 664-75-22',
+          hours: 'Пн–Пт 08:00–20:00',
+          url: 'https://minsoc.permkrai.ru/o-vedomstve/rukovodstvo'
+        }
+      ],
+      legal: [
+        {
+          id: 'step-law',
+          priority: 3,
+          roles: ['veteran', 'family', 'active'],
+          actor: 'gov',
+          org: 'ГКУ «Государственное юридическое бюро Пермского края»',
+          action: 'Получите бесплатную устную и письменную юридическую помощь, подготовку заявлений и жалоб по ФЗ № 324-ФЗ и Закону Пермского края № 111-ПК.',
+          roleNotes: {
+            veteran: 'Помощь по вопросам статуса ВБД, выплат, ЖКХ, трудовых и земельных прав.',
+            family: 'Право на бесплатную юридическую помощь закреплено законом и за членами семей участников СВО.',
+            active: 'Консультация по вопросам денежного довольствия, кредитных каникул и оформления доверенностей.'
+          },
+          docs: ['Паспорт или иной документ, удостоверяющий личность', 'Документ, подтверждающий льготную категорию (при наличии)', 'Документы по сути правового вопроса'],
+          address: 'г. Пермь, ул. Екатерининская, 24',
+          regionAddress: 'Выездные расширенные приёмы Госюрбюро в округах края (график на pravovsem59.ru) и запись по телефону',
+          phone: '+7 (342) 212-12-61',
+          hours: 'Пн–Чт 10:00–17:00',
+          url: 'https://pravovsem59.ru/uchastnikam-svo.php'
+        }
+      ],
+      medical: [
+        {
+          id: 'step-hospital',
+          priority: 4,
+          roles: ['veteran'],
+          actor: 'gov',
+          org: 'Пермский краевой клинический госпиталь для ветеранов войн (ПККГВВ)',
+          action: 'Пройдите профильное лечение, диспансеризацию и медицинскую реабилитацию по направлению поликлиники или фонда.',
+          roleNotes: { veteran: 'Профильный стационар и поликлиника края для ветеранов боевых действий.' },
+          docs: ['Паспорт РФ', 'Полис ОМС и СНИЛС', 'Удостоверение ВБД / справка СВО', 'Направление из поликлиники и выписки'],
+          address: 'г. Пермь, ул. Подлесная, 6',
+          regionAddress: 'Направление оформляется через ЦРБ вашего округа в ГБУЗ ПК ПККГВВ (г. Пермь, ул. Подлесная, 6)',
+          phone: '+7 (342) 221-00-73',
+          hours: 'Стационар и поликлиника по графику ГБУЗ ПК',
+          url: 'https://pkgvv-perm.ru/'
+        },
+        {
+          id: 'step-fund-med',
+          priority: 5,
+          roles: ['veteran', 'family', 'active'],
+          actor: 'fund',
+          org: 'Пермский филиал фонда «Защитники Отечества»',
+          action: 'Обратитесь к социальному координатору для персонального сопровождения сложных случаев: реабилитация, ТСР, адаптация жилья, психологическая поддержка.',
+          roleNotes: {
+            veteran: 'Персональный координатор ведёт сложные медицинские, протезные и реабилитационные маршруты.',
+            family: 'Филиал сопровождает семьи демобилизованных и погибших участников СВО, помогает с психологической поддержкой.',
+            active: 'По медицинским вопросам действующих военных основную помощь оказывают военные госпитали; фонд подключается по вопросам семьи и при увольнении.'
+          },
+          docs: ['Паспорт РФ', 'Документы о статусе участника СВО / родстве', 'Медицинские заключения (при наличии)'],
+          address: 'г. Пермь, ул. Окулова, 75, корп. 1',
+          regionAddress: 'Социальные координаторы фонда работают в муниципальных округах края — контакты по телефону филиала или 117 (доб. 1)',
+          phone: '+7 (342) 258-01-59',
+          hours: 'Пн–Пт 09:00–18:00',
+          url: 'https://vk.ru/club220920611'
+        }
+      ],
+      jobs: [
+        {
+          id: 'step-czn',
+          priority: 6,
+          roles: ['veteran', 'family'],
+          actor: 'gov',
+          org: 'Кадровый центр «Работа России» (ЦЗН Пермского края)',
+          action: 'Запишитесь на консультацию по подбору вакансий, профориентации и бесплатному переобучению. В Перми специалист ЦЗН также ведёт приём прямо в филиале фонда на ул. Окулова, 75, к. 1.',
+          roleNotes: {
+            veteran: 'Индивидуальное сопровождение трудоустройства и переобучения (в Прикамье 87% обратившихся ветеранов трудоустроены).',
+            family: 'Услуги содействия занятости и бесплатного переобучения доступны также супругам и членам семей участников СВО.'
+          },
+          docs: ['Паспорт РФ', 'СНИЛС', 'Документ об образовании и трудовая книжка (при наличии)'],
+          address: 'г. Пермь, ул. Голева, 2 (и окно в филиале фонда)',
+          regionAddress: 'Территориальный отдел Кадрового центра «Работа России» в вашем округе или онлайн-запись на cznperm.ru',
+          phone: '8 (800) 200-72-30',
+          hours: 'Горячая линия и запись онлайн',
+          url: 'https://cznperm.ru/applicant/search/svo'
+        },
+        {
+          id: 'step-heroes',
+          priority: 7,
+          roles: ['veteran', 'active'],
+          actor: 'gov',
+          org: 'Кадровая программа «Герои Прикамья» и банк вакансий фонда',
+          action: 'Подайте заявку на управленческое обучение (4 очных модуля по 11 дней на базе РАНХиГС) и изучите промышленные вакансии предприятий Пермского края.',
+          roleNotes: {
+            veteran: 'На старте подано 132 заявки; дополнительно фонд провёл 14 экскурсий на заводы края (кейс «Пармтехмаша» — 9 рабочих мест для ветеранов с инвалидностью).',
+            active: 'Действующие военнослужащие могут подать заявку заранее: на первом этапе программы 66 из 132 заявок поступило от действующих военных.'
+          },
+          docs: ['Паспорт РФ', 'Документ об образовании', 'Подтверждение участия в СВО'],
+          address: 'Онлайн-портал и площадка РАНХиГС в г. Перми',
+          regionAddress: 'Регистрация онлайн из любого округа края; очные модули проходят на площадке РАНХиГС в Перми',
+          phone: '+7 (342) 258-01-59',
+          hours: 'По графику наборов программы',
+          url: 'https://fzo.gov.ru/bank-vakansiy/'
+        }
+      ],
+      business: [
+        {
+          id: 'step-mfk',
+          priority: 8,
+          roles: ['veteran', 'family'],
+          actor: 'gov',
+          org: 'АО «Микрофинансовая компания Пермского края» — заём «Za наших»',
+          action: 'Оформите льготный микрозаём для старта или развития бизнеса от 100 тыс. до 5 млн ₽ под 1% годовых сроком до 36 месяцев.',
+          roleNotes: {
+            veteran: 'Доступно для ИП, КФХ и юрлиц, созданных участниками СВО в Пермском крае.',
+            family: 'Уточните по бесплатной линии условия участия для семейного бизнеса и перечень документов.'
+          },
+          docs: ['Паспорт РФ', 'Регистрация ИП / КФХ / ООО в Пермском крае', 'Бизнес-план по перечню МФК'],
+          address: 'г. Пермь, ул. Ленина, 68',
+          regionAddress: 'Заявки и консультации принимаются дистанционно со всех 42 округов края по бесплатной линии',
+          phone: '8 (800) 300-80-90',
+          hours: 'Пн–Пт (приём заявок и онлайн-консультации)',
+          url: 'https://mfk59.ru/services/mikrozayem-za-nashikh/'
+        },
+        {
+          id: 'step-agro',
+          priority: 9,
+          roles: ['veteran', 'family'],
+          actor: 'fund',
+          org: 'Социальный контракт и грант «Агромотиватор» (Фонд и Минтруд)',
+          action: 'Получите рекомендацию филиала фонда на соцконтракт (144 рекомендации в 2026 г.) или подайте заявку на грант «Агромотиватор» до 7 млн ₽ для фермерского хозяйства.',
+          roleNotes: {
+            veteran: 'Ветераны Прикамья уже открывают собственные хозяйства через «Школу фермера» и соцконтракт.',
+            family: 'Социальный контракт на открытие дела или ЛПХ оформляется с учётом состава семьи.'
+          },
+          docs: ['Паспорт РФ и СНИЛС', 'Бизнес-план', 'Справка о доходах семьи (для соцконтракта)'],
+          address: 'г. Пермь, ул. Окулова, 75, корп. 1',
+          regionAddress: 'Оформление соцконтракта — через территориальное управление соцзащиты и координатора фонда в вашем округе',
+          phone: '+7 (342) 258-01-59',
+          hours: 'Пн–Пт 09:00–18:00',
+          url: 'https://aleksandrovsk-permkrai.gosuslugi.ru/dlya-zhiteley/novosti-i-reportazhi/novosti_888.html'
+        }
+      ],
+      community: [
+        {
+          id: 'step-assoc',
+          priority: 10,
+          roles: ['veteran', 'active'],
+          actor: 'assoc',
+          org: 'Ассоциация ветеранов СВО (Пермское отделение)',
+          action: 'Подключитесь к ветеранскому сообществу по принципу «равный — равному» (наставничество, общественные проекты, взаимопомощь). Рук. отделения — Александр Григоренко.',
+          roleNotes: {
+            veteran: 'Объединяет свыше 4 800 участников в регионах ПФО; помощь в адаптации и общественной работе.',
+            active: 'Можно заранее установить контакт с Пермским отделением в Telegram (@SVOveteransassociation).'
+          },
+          docs: ['Удостоверение / справка участника СВО (для вступления в Ассоциацию)'],
+          address: 'г. Пермь · Telegram: @SVOveteransassociation',
+          regionAddress: 'Пермский край — связь по телефону и через официальный канал @SVOveteransassociation',
+          phone: '+7 (342) 247-60-07',
+          hours: 'По расписанию приёмов и встреч',
+          url: 'https://vk.ru/svoveteransassociation'
+        },
+        {
+          id: 'step-pomosh',
+          priority: 11,
+          roles: ['veteran', 'family', 'active'],
+          actor: 'gov',
+          org: 'Центры «Помощь здесь» и Дом офицеров',
+          action: 'Обратитесь в ближайший центр «Помощь здесь» по месту жительства или на межведомственный приём в Доме офицеров (ул. Сибирская, 59, 15:00–18:00).',
+          roleNotes: {
+            veteran: 'На расширенных приёмах в Доме офицеров одновременно работают соцзащита, Госюрбюро, военкомат и госпиталь.',
+            family: 'Адресное сопровождение семей участников СВО по месту жительства во всех районах Перми и округах края.',
+            active: 'Семья может обратиться по месту жительства без присутствия военнослужащего.'
+          },
+          docs: ['Паспорт РФ', 'Документы по сути обращения (при наличии)'],
+          address: '8 районных центров при администрациях Перми · Дом офицеров: ул. Сибирская, 59',
+          regionAddress: 'Муниципальный центр «Помощь здесь» при администрации вашего округа · портал помощьздесь.рф',
+          phone: '+7 (342) 217-33-70',
+          hours: 'Пн–Чт 09:00–18:00, Пт 09:00–17:00 (перерыв 13:00–14:00)',
+          url: 'https://raion.gorodperm.ru/kirovskij/Informacija_dla_zhitelej/Pomoshh_uchastnikam_SVO_i_chlenam_ih_semej/'
+        }
+      ]
+    };
+
+    const DIRECTORY_ITEMS = [
+      {
+        name: 'МФЦ Пермского края («Мои Документы»)',
+        actor: 'gov',
+        desc: '73 меры поддержки СВО (53 комплексно по 1 заявлению); 4 500+ обращений в 2026 г. Портал: mfc.permkrai.ru.',
+        address: 'Офисы во всех 42 округах Пермского края',
+        phone: '8 (800) 234-32-75',
+        url: 'https://mfc.permkrai.ru/'
+      },
+      {
+        name: 'Минтрудсоцразвития Пермского края',
+        actor: 'gov',
+        desc: 'Региональные соцвыплаты (министр П. С. Фокин). Единая линия по выплатам СВО: пн–пт 08:00–20:00.',
+        address: 'г. Пермь, ул. Ленина, 51',
+        phone: '+7 (952) 664-75-22',
+        url: 'https://minsoc.permkrai.ru/o-vedomstve/rukovodstvo'
+      },
+      {
+        name: 'Пермский филиал фонда «Защитники Отечества»',
+        actor: 'fund',
+        desc: 'Соцкоординаторы, реабилитация, соцконтракты (144 в 2026 г.), 87% трудоустройство. Рук. К. В. Строгий. Линия 117 (доб. 1).',
+        address: 'г. Пермь, ул. Окулова, 75, корп. 1',
+        phone: '+7 (342) 258-01-59',
+        url: 'https://vk.ru/club220920611'
+      },
+      {
+        name: 'Ассоциация ветеранов СВО (Пермское отделение)',
+        actor: 'assoc',
+        desc: 'Взаимопомощь «равный — равному», наставничество, свыше 4 800 участников в ПФО. Рук. А. Григоренко.',
+        address: 'г. Пермь · Telegram: @SVOveteransassociation',
+        phone: '+7 (342) 247-60-07',
+        url: 'https://vk.ru/svoveteransassociation'
+      },
+      {
+        name: 'Госпиталь для ветеранов войн (ГБУЗ ПК ПККГВВ)',
+        actor: 'gov',
+        desc: 'Профильная медицинская помощь, стационар и реабилитация ветеранов боевых действий.',
+        address: 'г. Пермь, ул. Подлесная, 6',
+        phone: '+7 (342) 221-00-73',
+        url: 'https://pkgvv-perm.ru/'
+      },
+      {
+        name: 'Государственное юридическое бюро Пермского края',
+        actor: 'gov',
+        desc: 'Бесплатная юридическая помощь участникам СВО и семьям (Закон № 111-ПК). Пн–Чт 10:00–17:00, выезды в округа.',
+        address: 'г. Пермь, ул. Екатерининская, 24',
+        phone: '+7 (342) 212-12-61',
+        url: 'https://pravovsem59.ru/uchastnikam-svo.php'
+      },
+      {
+        name: 'Кадровый центр «Работа России» (ЦЗН края)',
+        actor: 'gov',
+        desc: 'Трудоустройство, переобучение, профориентация; специалист также принимает в филиале фонда.',
+        address: 'г. Пермь, ул. Голева, 2',
+        phone: '8 (800) 200-72-30',
+        url: 'https://cznperm.ru/applicant/search/svo'
+      },
+      {
+        name: 'Микрофинансовая компания Пермского края («Za наших»)',
+        actor: 'gov',
+        desc: 'Льготные займы для бизнеса от 100 тыс. до 5 млн ₽ под 1% годовых до 36 месяцев.',
+        address: 'г. Пермь, ул. Ленина, 68',
+        phone: '8 (800) 300-80-90',
+        url: 'https://mfk59.ru/services/mikrozayem-za-nashikh/'
+      },
+      {
+        name: 'Муниципальные центры «Помощь здесь»',
+        actor: 'gov',
+        desc: '8 районных площадок в Перми + центры в округах края. Колл-центр: пн–чт 09:00–18:00, пт до 17:00.',
+        address: '8 районов г. Перми · помощьздесь.рф',
+        phone: '+7 (342) 217-33-70',
+        url: 'https://raion.gorodperm.ru/kirovskij/Informacija_dla_zhitelej/Pomoshh_uchastnikam_SVO_i_chlenam_ih_semej/'
+      },
+      {
+        name: 'Дом офицеров (межведомственные приёмы)',
+        actor: 'fund',
+        desc: 'Расширенные приёмы с участием соцзащиты, Госюрбюро, военкомата и фонда (15:00–18:00).',
+        address: 'г. Пермь, ул. Сибирская, 59',
+        phone: '+7 (342) 246-99-59',
+        url: 'https://raion.gorodperm.ru/kirovskij/Informacija_dla_zhitelej/Pomoshh_uchastnikam_SVO_i_chlenam_ih_semej/'
+      }
+    ];
+
+    const TRI_DETAILS = {
+      gov: 'Правительство Пермского края сохраняет нормативные полномочия, бюджетные выплаты (148 283 ₽ при рождении ребёнка, 42 округа с земельной льготой), МФЦ (73 меры) и 8 центров «Помощь здесь». В «ВЕКТОРе» край задаёт регламент маршрутизации без создания новых ведомств.',
+      fund: 'Пермский филиал фонда «Защитники Отечества» (К. В. Строгий) ведёт персональное соцсопровождение, реабилитацию и соцконтракты. «ВЕКТОР» разгружает перегруженных соцкоординаторов, направляя типовые заявки сразу в профильные окна МФЦ, ЦЗН и Госюрбюро.',
+      assoc: 'Ассоциация ветеранов СВО (А. Григоренко) обеспечивает доверие по принципу «равный — равному», раннюю диагностику проблем и наставничество на базе Дома офицеров и районных площадок, связывая ветеранское сообщество с органами власти.'
+    };
+
+    const state = {
+      tab: 'router',
+      role: 'veteran',
+      geo: 'perm',
+      selectedTopics: new Set(['benefits', 'jobs']),
+      completedByRole: { veteran: new Set(), family: new Set(), active: new Set() },
+      dirQuery: '',
+      dirActor: 'all',
+      activeTri: 'gov'
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem('vektor_perm_done_v2') || '{}');
+      ['veteran', 'family', 'active'].forEach(r => {
+        if (Array.isArray(saved[r])) saved[r].forEach(id => state.completedByRole[r].add(id));
+      });
+    } catch (e) {}
+
+    function saveChecklist() {
+      try {
+        localStorage.setItem('vektor_perm_done_v2', JSON.stringify({
+          veteran: Array.from(state.completedByRole.veteran),
+          family: Array.from(state.completedByRole.family),
+          active: Array.from(state.completedByRole.active)
+        }));
+      } catch (e) {}
+    }
+
+    function getCurrentCompleted() { return state.completedByRole[state.role]; }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(successMsg); }
+      catch (e) { showToast('Не удалось скопировать автоматически'); }
+      document.body.removeChild(ta);
+    }
+
+    function getActiveSteps() {
+      const map = new Map();
+      state.selectedTopics.forEach(tid => {
+        (ROUTE_LIBRARY[tid] || []).forEach(step => {
+          if (step.roles.includes(state.role) && !map.has(step.id)) map.set(step.id, step);
+        });
+      });
+      return Array.from(map.values()).sort((a, b) => a.priority - b.priority);
+    }
+
+    function buildRoutePlainText(steps) {
+      const roleLabels = {
+        veteran: 'Ветеран / участник СВО',
+        family: 'Член семьи / супруга',
+        active: 'Действующий военнослужащий'
+      };
+      const geoLabel = state.geo === 'perm' ? 'г. Пермь' : 'Округа Пермского края (42)';
+      const lines = [`Маршрут «ВЕКТОР» (${roleLabels[state.role]}, ${geoLabel}):`];
+      steps.forEach((s, i) => {
+        const addr = state.geo === 'perm' ? s.address : s.regionAddress;
+        lines.push(`${i + 1}. ${s.org} — ${s.phone} (${addr})`);
+        lines.push(`   ${s.action}`);
+      });
+      return lines.join('\n');
+    }
+
+    function renderTopics() {
+      const grid = document.getElementById('topics-grid');
+      grid.innerHTML = TOPICS.map(t => {
+        const sel = state.selectedTopics.has(t.id);
+        return `
+          <button type="button" data-topic="${t.id}" class="topic-card ${sel ? 'selected' : ''}">
+            <div class="topic-top">
+              <span class="topic-title">${escapeHtml(t.title)}</span>
+              <span class="topic-check">${sel ? '✓' : '+'}</span>
+            </div>
+            <div class="topic-sub">${escapeHtml(t.sub)}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderRoute() {
+      const steps = getActiveSteps();
+      const completed = getCurrentCompleted();
+      const container = document.getElementById('route-steps-container');
+      const summary = document.getElementById('route-summary');
+      const badge = document.getElementById('progress-badge');
+      const resetDoneBtn = document.getElementById('btn-reset-done');
+      const decong = document.getElementById('decongestion-text');
+
+      const roleLabels = {
+        veteran: 'Ветеран / участник СВО',
+        family: 'Член семьи / супруга',
+        active: 'Действующий военнослужащий'
+      };
+      const geoLabel = state.geo === 'perm' ? 'г. Пермь' : 'Округа края (42)';
+
+      const directCount = Array.from(state.selectedTopics).filter(id => {
+        const t = TOPICS.find(x => x.id === id);
+        return t && t.directRelief;
+      }).length;
+
+      if (steps.length === 0) {
+        summary.textContent = `${roleLabels[state.role]} · ${geoLabel} · Выберите запрос слева`;
+        badge.textContent = '0 из 0';
+        resetDoneBtn.classList.add('hidden');
+        decong.textContent = 'Выберите жизненные ситуации слева, чтобы увидеть, как «ВЕКТОР» распределяет нагрузку между ведомствами и снимает перегрузку с соцкоординаторов фонда.';
+        container.innerHTML = `<div class="empty-box">${state.selectedTopics.size === 0
+          ? 'Отметьте нужные темы в блоке «Шаг 2» — система мгновенно соберёт пошаговый маршрут с проверенными адресами и телефонами Пермского края.'
+          : 'Для выбранной роли по этим темам нет прямых шагов — добавьте «Выплаты и льготы», «Юридическая помощь» или «Сообщество и семья».'}</div>`;
+        return;
+      }
+
+      const doneCount = steps.filter(s => completed.has(s.id)).length;
+      summary.textContent = `${roleLabels[state.role]} · ${geoLabel} · Точек маршрута: ${steps.length}`;
+      badge.textContent = `Выполнено ${doneCount} из ${steps.length}`;
+      resetDoneBtn.classList.toggle('hidden', doneCount === 0);
+
+      decong.textContent = directCount > 0
+        ? `Из выбранных направлений ${directCount} маршрутизируются напрямую в профильные окна края (МФЦ, ЦЗН, Госюрбюро, МФК, «Помощь здесь»), снижая повторные звонки и нагрузку на соцкоординаторов фонда «Защитники Отечества».`
+        : `Сложный медицинский запрос направлен напрямую в профильные структуры и к персональному соцкоординатору фонда «Защитники Отечества» без лишних кругов по инстанциям.`;
+
+      container.innerHTML = steps.map((s, idx) => {
+        const done = completed.has(s.id);
+        const actor = ACTOR_BADGES[s.actor];
+        const roleNote = s.roleNotes && s.roleNotes[state.role] ? s.roleNotes[state.role] : '';
+        const addr = state.geo === 'perm' ? s.address : s.regionAddress;
+        const telHref = formatTelHref(s.phone);
+        const docsHtml = s.docs && s.docs.length
+          ? `<div class="step-docs"><strong>Что взять с собой:</strong> ${s.docs.map(escapeHtml).join(' · ')}</div>`
+          : '';
+        return `
+          <article class="step-card ${done ? 'done' : ''}">
+            <div class="step-row">
+              <input type="checkbox" class="step-cb no-print" data-step-check="${s.id}" ${done ? 'checked' : ''} aria-label="Отметить шаг выполненным">
+              <div class="step-body">
+                <div class="step-meta">
+                  <span class="step-num">ШАГ ${idx + 1}</span>
+                  <span class="actor-badge ${actor.cls}">${escapeHtml(actor.label)}</span>
+                </div>
+                <h3 class="step-org">${escapeHtml(s.org)}</h3>
+                <p class="step-action">${escapeHtml(s.action)}</p>
+                ${roleNote ? `<p class="step-note">${escapeHtml(roleNote)}</p>` : ''}
+                ${docsHtml}
+                <div class="step-contacts">
+                  <span><strong>Адрес:</strong> ${escapeHtml(addr)}</span>
+                  <span><strong>Тел.:</strong> <a href="tel:${telHref}" class="tel-link">${escapeHtml(s.phone)}</a></span>
+                  <span><strong>Режим:</strong> ${escapeHtml(s.hours)}</span>
+                  <a href="${escapeHtml(s.url)}" target="_blank" rel="noopener" class="ext-link no-print">Официальный ресурс ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderDirectoryCounters() {
+      const counts = {
+        all: DIRECTORY_ITEMS.length,
+        gov: DIRECTORY_ITEMS.filter(x => x.actor === 'gov').length,
+        fund: DIRECTORY_ITEMS.filter(x => x.actor === 'fund').length,
+        assoc: DIRECTORY_ITEMS.filter(x => x.actor === 'assoc').length
+      };
+      const labels = {
+        all: 'Все',
+        gov: 'Правительство края',
+        fund: 'Фонд «Защитники Отечества»',
+        assoc: 'Ассоциация СВО'
+      };
+      document.querySelectorAll('#dir-filters .actor-pill').forEach(btn => {
+        const key = btn.dataset.actor;
+        btn.textContent = `${labels[key]} (${counts[key]})`;
+      });
+    }
+
+    function renderDirectory() {
+      const q = state.dirQuery.trim().toLowerCase();
+      const filtered = DIRECTORY_ITEMS.filter(item => {
+        const matchActor = state.dirActor === 'all' || item.actor === state.dirActor;
+        const matchText = !q || (item.name + ' ' + item.desc + ' ' + item.address + ' ' + item.phone).toLowerCase().includes(q);
+        return matchActor && matchText;
+      });
+      const grid = document.getElementById('dir-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="card empty-box" style="grid-column:1/-1;">Ничего не найдено по запросу «${escapeHtml(state.dirQuery)}». Попробуйте очистить фильтр.</div>`;
+        return;
+      }
+      grid.innerHTML = filtered.map(item => {
+        const actor = ACTOR_BADGES[item.actor];
+        const telHref = formatTelHref(item.phone);
+        return `
+          <div class="card dir-card">
+            <div>
+              <div class="dir-top">
+                <span class="actor-badge ${actor.cls}">${escapeHtml(actor.label)}</span>
+                <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" style="font-size:12px; font-weight:700; white-space:nowrap;">Сайт ↗</a>
+              </div>
+              <h3 class="step-org">${escapeHtml(item.name)}</h3>
+              <p class="step-action" style="font-size:12px;">${escapeHtml(item.desc)}</p>
+            </div>
+            <div class="dir-foot">
+              <span style="color:#475569;">${escapeHtml(item.address)}</span>
+              <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+                <a href="tel:${telHref}" style="font-weight:800; white-space:nowrap;">${escapeHtml(item.phone)}</a>
+                <button type="button" data-copy-phone="${escapeHtml(item.phone)}" class="copy-mini">Копировать</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTriDetail() {
+      document.getElementById('tri-detail').textContent = TRI_DETAILS[state.activeTri];
+    }
+
+    function switchTab(tabName) {
+      state.tab = tabName;
+      ['router', 'directory', 'analytics'].forEach(t => {
+        document.getElementById('view-' + t).classList.toggle('hidden', t !== tabName);
+        document.getElementById('tab-' + t).classList.toggle('active', t === tabName);
+      });
+    }
+
+    // Events
+    document.getElementById('tab-router').addEventListener('click', () => switchTab('router'));
+    document.getElementById('tab-directory').addEventListener('click', () => switchTab('directory'));
+    document.getElementById('tab-analytics').addEventListener('click', () => switchTab('analytics'));
+
+    document.getElementById('role-group').addEventListener('click', e => {
+      const btn = e.target.closest('[data-role]');
+      if (!btn) return;
+      state.role = btn.dataset.role;
+      document.querySelectorAll('#role-group .role-btn').forEach(b => b.classList.toggle('active', b.dataset.role === state.role));
+      renderRoute();
+    });
+
+    document.getElementById('geo-group').addEventListener('click', e => {
+      const btn = e.target.closest('[data-geo]');
+      if (!btn) return;
+      state.geo = btn.dataset.geo;
+      document.querySelectorAll('#geo-group .geo-btn').forEach(b => b.classList.toggle('active', b.dataset.geo === state.geo));
+      renderRoute();
+    });
+
+    document.getElementById('topics-grid').addEventListener('click', e => {
+      const btn = e.target.closest('[data-topic]');
+      if (!btn) return;
+      const id = btn.dataset.topic;
+      if (state.selectedTopics.has(id)) state.selectedTopics.delete(id);
+      else state.selectedTopics.add(id);
+      renderTopics();
+      renderRoute();
+    });
+
+    document.getElementById('btn-reset-topics').addEventListener('click', () => {
+      state.selectedTopics.clear();
+      renderTopics();
+      renderRoute();
+    });
+
+    document.getElementById('btn-reset-done').addEventListener('click', () => {
+      getCurrentCompleted().clear();
+      saveChecklist();
+      renderRoute();
+      showToast('Отметки прогресса сброшены');
+    });
+
+    document.getElementById('route-steps-container').addEventListener('change', e => {
+      const cb = e.target.closest('[data-step-check]');
+      if (!cb) return;
+      const completed = getCurrentCompleted();
+      if (cb.checked) completed.add(cb.dataset.stepCheck);
+      else completed.delete(cb.dataset.stepCheck);
+      saveChecklist();
+      renderRoute();
+    });
+
+    document.getElementById('btn-copy-route').addEventListener('click', () => {
+      const steps = getActiveSteps();
+      if (!steps.length) return showToast('Сначала выберите хотя бы один запрос');
+      copyText(buildRoutePlainText(steps), 'Маршрут скопирован в буфер обмена');
+    });
+
+    document.getElementById('btn-tg-route').addEventListener('click', () => {
+      const steps = getActiveSteps();
+      if (!steps.length) return showToast('Сначала выберите хотя бы один запрос');
+      const tgUrl = `https://t.me/share/url?url=${encodeURIComponent('https://mfc.permkrai.ru/')}&text=${encodeURIComponent(buildRoutePlainText(steps))}`;
+      window.open(tgUrl, '_blank', 'noopener');
+    });
+
+    document.getElementById('btn-print-route').addEventListener('click', () => {
+      if (!getActiveSteps().length) return showToast('Сначала выберите хотя бы один запрос');
+      window.print();
+    });
+
+    document.getElementById('dir-search').addEventListener('input', e => {
+      state.dirQuery = e.target.value;
+      renderDirectory();
+    });
+
+    document.getElementById('dir-filters').addEventListener('click', e => {
+      const btn = e.target.closest('[data-actor]');
+      if (!btn) return;
+      state.dirActor = btn.dataset.actor;
+      document.querySelectorAll('#dir-filters .actor-pill').forEach(b => b.classList.toggle('active', b.dataset.actor === state.dirActor));
+      renderDirectory();
+    });
+
+    document.getElementById('dir-grid').addEventListener('click', e => {
+      const btn = e.target.closest('[data-copy-phone]');
+      if (!btn) return;
+      copyText(btn.dataset.copyPhone, `Телефон ${btn.dataset.copyPhone} скопирован`);
+    });
+
+    document.getElementById('tri-buttons').addEventListener('click', e => {
+      const btn = e.target.closest('[data-tri]');
+      if (!btn) return;
+      state.activeTri = btn.dataset.tri;
+      document.querySelectorAll('#tri-buttons .tri-card').forEach(b => b.classList.toggle('active', b.dataset.tri === state.activeTri));
+      renderTriDetail();
+    });
+
+    renderDirectoryCounters();
+    renderTopics();
+    renderRoute();
+    renderDirectory();
+    renderTriDetail();
+  </script>
+</body>
+</html>
